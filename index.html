@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contex: papers, PDFs and notes in one place</title>
+<meta name="description" content="Contex is a local research workspace for Mac: manage citations, read and annotate PDFs, and write notes with live references. Free early access.">
+<meta property="og:title" content="Contex">
+<meta property="og:description" content="Your papers, PDFs and notes in one place. Free early access for Mac.">
+<meta property="og:image" content="assets/shots/feat-pdf.webp">
+<link rel="icon" href="assets/favicon.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="hero">
+  <svg class="contours" aria-hidden="true" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice"></svg>
+  <div class="wrap hero-inner">
+    <div class="brand"><img src="assets/icon.png" alt="" width="56" height="56"><span>Contex</span></div>
+    <h1>Your papers, PDFs and notes in one place.</h1>
+    <p class="lede">Keep your citations, read and highlight PDFs, and write notes that cite as you go. Everything stays on your computer.</p>
+    <a class="btn" href="#join">Request early access</a>
+    <p class="meta">Early access · free during the beta · Mac (Apple Silicon)</p>
+  </div>
+</header>
+
+<main>
+  <section class="wrap" aria-label="Intro">
+    <div class="intro">
+      <div class="intro-frame">
+        <div class="intro-stage"></div>
+        <button class="intro-play" type="button" aria-label="Pause">
+          <svg class="i-pause" viewBox="0 0 24 24"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg>
+          <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+      </div>
+      <div class="intro-progress" role="presentation"><span></span></div>
+      <p class="intro-caption" aria-live="off"></p>
+    </div>
+  </section>
+
+  <section class="wrap features">
+    <article>
+      <img src="assets/shots/feat-pdf.webp" alt="A PDF with a highlighted passage, open beside a note" loading="lazy">
+      <div><h2>Read beside your writing</h2><p>Open a paper next to your note. Highlight, comment and drop pins on figures; everything you mark is saved with the paper.</p></div>
+    </article>
+    <article>
+      <img src="assets/shots/feat-cite.webp" alt="A note with inline citations and quotes" loading="lazy">
+      <div><h2>Cite while you write</h2><p>Type <kbd>@</kbd> and a name to cite a paper. Quotes link back to the exact spot in the PDF they came from.</p></div>
+    </article>
+    <article>
+      <img src="assets/shots/feat-table.webp" alt="A reading-list table inside a note" loading="lazy">
+      <div><h2>Tables inside your notes</h2><p>Track what you have read, by status, region or anything else. Sort and filter without leaving the page.</p></div>
+    </article>
+    <article>
+      <img src="assets/shots/feat-bib.webp" alt="A formatted reference list" loading="lazy">
+      <div><h2>References in one click</h2><p>Make the reference list in the style you need, and export notes to Word, LaTeX or Markdown.</p></div>
+    </article>
+  </section>
+
+  <section class="wrap why">
+    <h2>Why Contex</h2>
+    <ul>
+      <li><strong>Local-first.</strong> Your library and notes live on your computer. No account, and it works offline.</li>
+      <li><strong>Works with Zotero.</strong> Link a project to your Zotero collections and keep them in sync.</li>
+      <li><strong>Made for people who read a lot.</strong> Built by a researcher, for papers, notes and drafts in one place.</li>
+    </ul>
+    <p class="platform">Mac with Apple Silicon first. Windows and others are on the list, based on demand: tell us what you use below.</p>
+  </section>
+
+  <section class="wrap join" id="join">
+    <h2>Request early access</h2>
+    <p>I'm inviting people in small batches. Only your email is required; the rest helps me build the right thing.</p>
+    <form id="signup" data-endpoint="" novalidate>
+      <label>Email <input type="email" name="email" required autocomplete="email" placeholder="you@university.edu"></label>
+      <label>What do you do?
+        <select name="field">
+          <option value="">Choose…</option>
+          <option>Geoscience</option><option>Other science</option><option>Humanities</option>
+          <option>Social science</option><option>Journalism</option><option>Student</option><option>Other</option>
+        </select>
+      </label>
+      <fieldset>
+        <legend>What do you use now for papers and notes?</legend>
+        <div class="chips">
+          <label><input type="checkbox" name="tools" value="Zotero"> Zotero</label>
+          <label><input type="checkbox" name="tools" value="Mendeley"> Mendeley</label>
+          <label><input type="checkbox" name="tools" value="Paperpile"> Paperpile</label>
+          <label><input type="checkbox" name="tools" value="EndNote"> EndNote</label>
+          <label><input type="checkbox" name="tools" value="Obsidian"> Obsidian</label>
+          <label><input type="checkbox" name="tools" value="Notion"> Notion</label>
+          <label><input type="checkbox" name="tools" value="Word"> Word</label>
+          <label><input type="checkbox" name="tools" value="Nothing"> Nothing</label>
+          <label><input type="checkbox" name="tools" value="Other"> Other</label>
+        </div>
+      </fieldset>
+      <label>Your computer
+        <select name="computer">
+          <option value="">Choose…</option>
+          <option>Mac (Apple Silicon)</option><option>Mac (Intel)</option><option>Windows</option><option>Linux</option><option>iPad only</option>
+        </select>
+      </label>
+      <label>Would you pay for something like this?
+        <select name="pay">
+          <option value="">Choose…</option>
+          <option>No, it must be free</option><option>Maybe, for sync or backup across devices</option>
+          <option>Maybe, for extra features</option><option>Yes</option><option>Not sure</option>
+        </select>
+      </label>
+      <label>Anything you wish your current tool did? <span class="opt">(optional)</span>
+        <textarea name="wish" rows="3"></textarea>
+      </label>
+      <label class="check"><input type="checkbox" name="ok_to_contact" value="yes"> OK to email me for a short chat or to test it.</label>
+      <button class="btn" type="submit">Request early access</button>
+      <p class="privacy">Used only to invite you to the beta and share updates. Never sold or shared. Unsubscribe anytime.</p>
+      <p class="form-msg" role="status"></p>
+    </form>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Contex is in beta. The papers in the screenshots are open-access articles from <em>The Cryosphere</em> (CC BY 4.0).</p>
+</footer>
+
+<script src="assets/site.js"></script>
+<script src="assets/intro.js"></script>
+</body>
+</html>
