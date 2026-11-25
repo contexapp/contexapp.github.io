@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Contex: papers, PDFs and notes in one place</title>
-<meta name="description" content="Contex is a local research workspace for Mac: manage citations, read and annotate PDFs, and write notes with live references. Free early access.">
+<title>Contex: research, notes and writing in one place</title>
+<meta name="description" content="Contex brings citation management, note-taking and manuscript drafting together in one app on your computer. Free early access for Mac.">
 <meta property="og:title" content="Contex">
-<meta property="og:description" content="Your papers, PDFs and notes in one place. Free early access for Mac.">
-<meta property="og:image" content="assets/shots/feat-pdf.webp">
+<meta property="og:description" content="Citation management, notes and manuscript drafting in one app. Free early access for Mac.">
+<meta property="og:image" content="assets/icon.png">
 <link rel="icon" href="assets/favicon.png">
 <link rel="stylesheet" href="assets/style.css">
 </head>
@@ -17,53 +17,38 @@
   <svg class="contours" aria-hidden="true" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice"></svg>
   <div class="wrap hero-inner">
     <div class="brand"><img src="assets/icon.png" alt="" width="56" height="56"><span>Contex</span></div>
-    <h1>Your papers, PDFs and notes in one place.</h1>
-    <p class="lede">Keep your citations, read and highlight PDFs, and write notes that cite as you go. Everything stays on your computer.</p>
+    <h1>Your references, notes and manuscript in one place.</h1>
+    <p class="lede">The best of citation management, note-taking and manuscript drafting, from tools like Zotero, Notion and Overleaf, together in one app. Everything stays on your computer.</p>
     <a class="btn" href="#join">Request early access</a>
     <p class="meta">Early access · free during the beta · Mac (Apple Silicon)</p>
   </div>
 </header>
 
 <main>
-  <section class="wrap" aria-label="Intro">
-    <div class="intro">
-      <div class="intro-frame">
-        <div class="intro-stage"></div>
-        <button class="intro-play" type="button" aria-label="Pause">
-          <svg class="i-pause" viewBox="0 0 24 24"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg>
-          <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-        </button>
-      </div>
-      <div class="intro-progress" role="presentation"><span></span></div>
-      <p class="intro-caption" aria-live="off"></p>
-    </div>
-  </section>
-
-  <section class="wrap features">
+  <section class="wrap pillars">
     <article>
-      <img src="assets/shots/feat-pdf.webp" alt="A PDF with a highlighted passage, open beside a note" loading="lazy">
-      <div><h2>Read beside your writing</h2><p>Open a paper next to your note. Highlight, comment and drop pins on figures; everything you mark is saved with the paper.</p></div>
+      <p class="kicker">Citation management</p>
+      <h2>Your library, with the PDFs</h2>
+      <p>Collect papers, tag them, and read and annotate the PDFs: highlights, comments and pins on figures, all saved with the paper. Already on Zotero? Link your collections and keep them in sync.</p>
     </article>
     <article>
-      <img src="assets/shots/feat-cite.webp" alt="A note with inline citations and quotes" loading="lazy">
-      <div><h2>Cite while you write</h2><p>Type <kbd>@</kbd> and a name to cite a paper. Quotes link back to the exact spot in the PDF they came from.</p></div>
+      <p class="kicker">Note-taking</p>
+      <h2>Notes that know your sources</h2>
+      <p>Type <kbd>/</kbd> for headings, checklists, toggles, tables and databases. Link notes to papers, quotes and figures, and keep a reading list you can sort and filter.</p>
     </article>
     <article>
-      <img src="assets/shots/feat-table.webp" alt="A reading-list table inside a note" loading="lazy">
-      <div><h2>Tables inside your notes</h2><p>Track what you have read, by status, region or anything else. Sort and filter without leaving the page.</p></div>
-    </article>
-    <article>
-      <img src="assets/shots/feat-bib.webp" alt="A formatted reference list" loading="lazy">
-      <div><h2>References in one click</h2><p>Make the reference list in the style you need, and export notes to Word, LaTeX or Markdown.</p></div>
+      <p class="kicker">Manuscript drafting</p>
+      <h2>Write the paper where the research lives</h2>
+      <p>Cite with <kbd>@</kbd>, write equations in LaTeX, and cross-reference figures and equations. Build the reference list in the style you need, then export to LaTeX, Word, PDF or Markdown.</p>
     </article>
   </section>
 
   <section class="wrap why">
-    <h2>Why Contex</h2>
+    <h2>Why one app</h2>
     <ul>
-      <li><strong>Local-first.</strong> Your library and notes live on your computer. No account, and it works offline.</li>
-      <li><strong>Works with Zotero.</strong> Link a project to your Zotero collections and keep them in sync.</li>
-      <li><strong>Made for people who read a lot.</strong> Built by a researcher, for papers, notes and drafts in one place.</li>
+      <li><strong>No more copying between tools.</strong> A quote in your draft links back to the exact spot in the PDF it came from, and the reference list updates as you cite.</li>
+      <li><strong>Local-first.</strong> Your library, notes and drafts live on your computer. No account, and it works offline.</li>
+      <li><strong>Made by a researcher</strong> who got tired of switching between a reference manager, a notes app and a LaTeX editor.</li>
     </ul>
     <p class="platform">Mac with Apple Silicon first. Windows and others are on the list, based on demand: tell us what you use below.</p>
   </section>
@@ -89,6 +74,7 @@
           <label><input type="checkbox" name="tools" value="EndNote"> EndNote</label>
           <label><input type="checkbox" name="tools" value="Obsidian"> Obsidian</label>
           <label><input type="checkbox" name="tools" value="Notion"> Notion</label>
+          <label><input type="checkbox" name="tools" value="Overleaf/LaTeX"> Overleaf / LaTeX</label>
           <label><input type="checkbox" name="tools" value="Word"> Word</label>
           <label><input type="checkbox" name="tools" value="Nothing"> Nothing</label>
           <label><input type="checkbox" name="tools" value="Other"> Other</label>
@@ -119,10 +105,9 @@
 </main>
 
 <footer class="wrap">
-  <p>Contex is in beta. The papers in the screenshots are open-access articles from <em>The Cryosphere</em> (CC BY 4.0).</p>
+  <p>Contex is in beta. Zotero, Notion and Overleaf are trademarks of their owners; Contex is not affiliated with them.</p>
 </footer>
 
 <script src="assets/site.js"></script>
-<script src="assets/intro.js"></script>
 </body>
 </html>

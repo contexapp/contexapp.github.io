@@ -42,8 +42,8 @@ kbd { font: inherit; font-weight: 600; padding: 0 0.35em; border: 1px solid var(
 .hero-inner { position: relative; }
 .brand { display: inline-flex; align-items: center; gap: 12px; font-weight: 700; font-size: 1.5rem; }
 .brand img { border-radius: 13px; }
-.hero h1 { font-size: clamp(2rem, 6vw, 3.4rem); margin: 22px auto 14px; max-width: 14em; }
-.lede { font-size: 1.15rem; color: var(--ink-2); max-width: 34em; margin: 0 auto 26px; }
+.hero h1 { font-size: clamp(2rem, 6vw, 3.4rem); margin: 22px auto 14px; max-width: 15em; }
+.lede { font-size: 1.15rem; color: var(--ink-2); max-width: 38em; margin: 0 auto 26px; }
 .meta { color: var(--ink-2); font-size: 0.92rem; margin: 14px 0 0; }
 .btn {
   display: inline-block; background: var(--btn-bg); color: var(--btn-ink); border: 0; cursor: pointer;
@@ -54,50 +54,13 @@ kbd { font: inherit; font-weight: 600; padding: 0 0.35em; border: 1px solid var(
   outline: 3px solid var(--accent); outline-offset: 2px;
 }
 
-/* Intro animation */
-.intro { margin: 8px auto 0; max-width: 960px; }
-.intro-frame {
-  position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 12px;
-  background: var(--frame); box-shadow: 0 18px 50px rgba(0, 0, 0, 0.18), 0 0 0 1px var(--line);
-}
-.intro-stage { position: absolute; inset: 0; background: #fff; }
-.intro-scene { position: absolute; inset: 0; overflow: hidden; background: #fff; }
-.intro-layer { position: absolute; left: 0; top: 0; width: 100%; height: 100%; transform-origin: 0 0; will-change: transform; }
-.intro-layer img { width: 100%; height: 100%; user-select: none; }
-.intro-ring { position: absolute; border: 3px solid var(--accent); opacity: 0; transform-origin: center; }
-.intro-card {
-  background: #151515; color: #f4f4f2; display: flex; flex-direction: column; align-items: center; justify-content: center;
-  text-align: center; gap: 2.2%; padding: 0 8%;
-  background-image: url("contours-dark.svg"); background-size: cover; background-position: center;
-}
-.intro-card img { width: 15%; border-radius: 22%; transform: scale(calc(0.92 + var(--u, 0) * 0.08)); }
-.intro-frame { container-type: size; }
-.ic-name { font-weight: 700; font-size: 7cqw; letter-spacing: -0.02em; }
-.ic-line { font-size: 3.4cqw; max-width: 22em; }
-.ic-sub { font-size: 2.3cqw; color: #b8b8b4; }
-.intro-play {
-  position: absolute; right: 10px; bottom: 10px; z-index: 100; width: 38px; height: 38px; border-radius: 50%;
-  border: 0; background: rgba(20, 20, 20, 0.6); color: #fff; cursor: pointer; display: grid; place-items: center;
-  opacity: 0; transition: opacity 0.2s;
-}
-.intro-frame:hover .intro-play, .intro-play:focus-visible, .intro.is-paused .intro-play { opacity: 1; }
-@media (hover: none) { .intro-play { opacity: 1; } }
-.intro-play svg { width: 18px; height: 18px; fill: currentColor; }
-.intro .i-play, .intro.is-paused .i-pause { display: none; }
-.intro.is-paused .i-play { display: block; }
-.intro-progress { height: 4px; background: var(--line); border-radius: 2px; margin-top: 10px; cursor: pointer; }
-.intro-progress span { display: block; height: 100%; width: 0; background: var(--ink); border-radius: 2px; }
-.intro-caption { min-height: 3.2em; margin: 10px 0 0; text-align: center; font-size: 1.12rem; font-weight: 500; }
-
-/* Features */
-.features { display: grid; gap: 44px; margin-top: 56px; }
-.features article { display: grid; gap: 18px; align-items: center; }
-.features img { border-radius: 10px; box-shadow: 0 0 0 1px var(--line), 0 8px 24px rgba(0, 0, 0, 0.08); background: #fff; }
-.features p { margin: 0; color: var(--ink-2); }
-@media (min-width: 760px) {
-  .features article { grid-template-columns: 1.35fr 1fr; gap: 36px; }
-  .features article:nth-child(even) img { order: 2; }
-}
+/* Pillars */
+.pillars { display: grid; gap: 16px; margin-top: 24px; }
+.pillars article { background: var(--bg-soft); border-radius: 14px; padding: 22px; }
+.pillars h2 { font-size: 1.2rem; }
+.pillars p { margin: 0; color: var(--ink-2); }
+.pillars .kicker { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink); margin-bottom: 8px; }
+@media (min-width: 820px) { .pillars { grid-template-columns: repeat(3, 1fr); } }
 
 /* Why */
 .why { margin-top: 64px; }
