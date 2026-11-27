@@ -15,36 +15,108 @@
     svg.innerHTML = paths.join('');
   }
 
-  // Where sign-ups go: set data-endpoint on the form to the email service's
-  // form URL (e.g. Buttondown's embed-subscribe URL). Until then the form says so.
+  // Demo videos play while at least half on screen and pause when scrolled
+  // away. Visitors who ask for reduced motion get play controls instead.
+  const demos = document.querySelectorAll('video.demo');
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    demos.forEach((v) => (v.controls = true));
+  } else {
+    const seen = new IntersectionObserver((entries) => {
+      for (const { target: v, isIntersecting } of entries) {
+        if (isIntersecting) v.play().catch(() => (v.controls = true));
+        else v.pause();
+      }
+    }, { threshold: 0.5 });
+    demos.forEach((v) => seen.observe(v));
+  }
+
+  // Feature headings: hovering (mouse) or tapping/pressing one shows its demo.
+  // The demos are stacked, so switching is instant. Each starts from the
+  // beginning when shown, plays only while on screen, and moves on to the next
+  // feature when it ends (unless the visitor asked for reduced motion).
+  const stage = document.querySelector('.feature-stage');
+  const features = [...document.querySelectorAll('.feature')];
+  if (stage) {
+    const clips = [...stage.querySelectorAll('video')];
+    let current = 0;
+    let onScreen = !('IntersectionObserver' in window);
+    const playCurrent = () => {
+      if (onScreen && !reduceMotion) clips[current].play().catch(() => (clips[current].controls = true));
+    };
+    const showFeature = (i) => {
+      if (i === current) return;
+      clips[current].pause();
+      current = i;
+      features.forEach((b, j) => {
+        b.classList.toggle('is-active', j === i);
+        b.setAttribute('aria-pressed', j === i);
+      });
+      clips.forEach((v, j) => v.classList.toggle('is-active', j === i));
+      clips[i].currentTime = 0;
+      playCurrent();
+    };
+    if (reduceMotion) clips.forEach((v) => (v.controls = true));
+    features.forEach((btn, i) => {
+      btn.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') showFeature(i); });
+      btn.addEventListener('click', () => showFeature(i));
+    });
+    clips.forEach((v, i) => v.addEventListener('ended', () => {
+      if (i === current && !reduceMotion) showFeature((i + 1) % clips.length);
+    }));
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => {
+        onScreen = entry.isIntersecting;
+        if (onScreen) playCurrent(); else clips[current].pause();
+      }, { threshold: 0.5 }).observe(stage);
+    }
+  }
+
+  // Where sign-ups go: set data-endpoint on the form to the Google Apps Script
+  // web app URL (see apps-script/Code.gs). Until then nothing is saved.
   const form = document.getElementById('signup');
   if (!form) return;
   const msg = form.querySelector('.form-msg');
   const source = new URLSearchParams(location.search).get('s') || 'web';
+
+  // "Other" write-in boxes: shown only when Other is picked. A hidden box is
+  // disabled so its text isn't sent.
+  const toggleOther = (show, box) => {
+    box.hidden = !show;
+    box.querySelector('input').disabled = !show;
+  };
+  for (const name of ['role', 'field']) {
+    const select = form.elements[name];
+    const box = form.elements[name + '_other'].closest('label');
+    select.addEventListener('change', () => toggleOther(select.value === 'Other', box));
+  }
+  const toolsOther = form.tools_other.closest('label');
+  const toolsOtherBox = form.querySelector('input[name=tools][value=Other]');
+  toolsOtherBox.addEventListener('change', () => toggleOther(toolsOtherBox.checked, toolsOther));
+
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const email = form.email.value.trim();
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { msg.textContent = 'Please enter a valid email address.'; form.email.focus(); return; }
     const endpoint = form.dataset.endpoint;
-    if (!endpoint) { msg.textContent = 'Sign-ups open very soon. Please check back in a day or two.'; return; }
+    if (!endpoint) { msg.textContent = 'Thanks! We’ll be in touch soon.'; return; }
+    // Sent as plain form fields, one spreadsheet column each (see apps-script/Code.gs).
     const data = new FormData(form);
-    const tools = data.getAll('tools').join(', ');
-    data.delete('tools');
-    // Buttondown keeps extra fields as metadata__<name>.
-    const out = new FormData();
+    const out = new URLSearchParams();
+    for (const [k, v] of data.entries()) if (k !== 'tools' && v.trim()) out.set(k, v.trim());
     out.set('email', email);
-    out.set('tag', source);
-    for (const [k, v] of data.entries()) if (k !== 'email' && v) out.set('metadata__' + k, v);
-    if (tools) out.set('metadata__tools', tools);
-    out.set('metadata__source', source);
-    const btn = form.querySelector('button[type=submit]');
-    btn.disabled = true;
+    out.set('tools', data.getAll('tools').join(', '));
+    out.set('source', source);
+    // Thank people straight away; Google takes a few seconds to save the row.
+    // keepalive lets the request finish even if they close the tab. If it
+    // fails outright (e.g. offline), bring the form back with their answers.
+    const fields = form.querySelectorAll('label, fieldset, button');
+    fields.forEach((el) => (el.style.display = 'none'));
+    msg.textContent = 'Thanks! We’ll be in touch.';
     try {
-      await fetch(endpoint, { method: 'POST', body: out, mode: 'no-cors' });
-      form.querySelectorAll('label, fieldset, button').forEach((el) => (el.style.display = 'none'));
-      msg.textContent = 'Thanks! Check your inbox to confirm your email.';
+      await fetch(endpoint, { method: 'POST', body: out, mode: 'no-cors', keepalive: true });
     } catch (err) {
-      btn.disabled = false;
+      fields.forEach((el) => (el.style.display = ''));
       msg.textContent = 'That didn’t go through. Please try again in a moment.';
     }
   });

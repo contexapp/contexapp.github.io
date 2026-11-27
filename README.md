@@ -1,6 +1,7 @@
-# Contex website
+# contex website
 
-A single static page (no build step) for GitHub Pages: `index.html` plus `assets/`.
+A single static page (no build step), published with GitHub Pages at https://contexapp.github.io/: `index.html` plus `assets/`.
 
-- **Sign-up form:** set `data-endpoint` on `<form id="signup">` in `index.html` to the email service's form URL. Until then the form says sign-ups open soon. Extra answers are sent as `metadata__<field>` (Buttondown's format), and `?s=agu-poster` in the URL is recorded as the source.
+- **Sign-up form:** submissions go to a Google Sheet through a Google Apps Script web app. Its URL is in `data-endpoint` on `<form id="signup">` in `index.html`; the script and setup steps are in `apps-script/Code.gs`. A `?s=...` in the page URL (for example `?s=agu-poster`) is saved as the sign-up's source.
+- **Videos:** web-ready demo videos are in `assets/videos/`, with still preview images in `assets/posters/`. The original recordings are kept locally in `video-sources/`, which git ignores.
 - **Preview locally:** `python3 -m http.server 8931`, then open http://127.0.0.1:8931.

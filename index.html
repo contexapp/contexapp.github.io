@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Contex: research, notes and writing in one place</title>
-<meta name="description" content="Contex brings citation management, note-taking and manuscript drafting together in one app, for Mac.">
-<meta property="og:title" content="Contex">
+<title>contex: research, notes and writing in one place</title>
+<meta name="description" content="contex integrates citation management, note-taking and manuscript drafting on one platform.">
+<meta property="og:title" content="contex">
 <meta property="og:description" content="Citation management, notes and manuscript drafting in one app, for Mac.">
 <meta property="og:image" content="assets/icon.png">
 <link rel="icon" href="assets/favicon.png">
@@ -16,53 +16,67 @@
 <header class="hero">
   <svg class="contours" aria-hidden="true" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice"></svg>
   <div class="wrap hero-inner">
-    <div class="brand"><img src="assets/icon.png" alt="" width="56" height="56"><span>Contex</span></div>
-    <h1>Your references, notes and manuscript in one place.</h1>
-    <p class="lede">The best of citation management, note-taking and manuscript drafting, from tools like Zotero, Notion and Overleaf, together in one app.</p>
+    <div class="brand"><img src="assets/icon.png" alt="" width="56" height="56"><span>contex</span></div>
+    <h1>Your thoughts in one place.</h1>
+    <p class="lede">Research and writing made simple. The best of citation management, note-taking and manuscript drafting integrated on one straightforward platform.</p>
     <a class="btn" href="#join">Request early access</a>
-    <p class="meta">Mac (Apple Silicon) · Pro features coming soon</p>
+  </div>
+  <div class="wrap hero-media">
+    <video class="demo hero-video" src="assets/videos/overview.mp4" poster="assets/posters/overview.jpg" width="1592" height="1078" muted loop playsinline preload="metadata" aria-label="Tour of contex: file tree, notes, citation management, annotations, pins and quotes"></video>
   </div>
 </header>
 
 <main>
-  <section class="wrap pillars">
-    <article>
-      <p class="kicker">Citation management</p>
-      <h2>Your library, with the PDFs</h2>
-      <p>Collect papers, tag them, and read and annotate the PDFs: highlights, comments and pins on figures, all saved with the paper. Already on Zotero? Link your collections and keep them in sync.</p>
-    </article>
-    <article>
-      <p class="kicker">Note-taking</p>
-      <h2>Notes that know your sources</h2>
-      <p>Type <kbd>/</kbd> for headings, checklists, toggles, tables and databases. Link notes to papers, quotes and figures, and keep a reading list you can sort and filter.</p>
-    </article>
-    <article>
-      <p class="kicker">Manuscript drafting</p>
-      <h2>Write the paper where the research lives</h2>
-      <p>Cite with <kbd>@</kbd>, write equations in LaTeX, and cross-reference figures and equations. Build the reference list in the style you need, then export to LaTeX, Word, PDF or Markdown.</p>
-    </article>
-  </section>
-
-  <section class="wrap why">
-    <h2>Why one app</h2>
-    <ul>
-      <li><strong>No more copying between tools.</strong> A quote in your draft links back to the exact spot in the PDF it came from, and the reference list updates as you cite.</li>
-      <li><strong>Open source and free.</strong> Pro features, like cloud hosting and sharing with collaborators, are coming soon.</li>
-      <li><strong>Made by a researcher</strong> who got tired of switching between a reference manager, a notes app and a LaTeX editor.</li>
-    </ul>
+  <!-- Features: hover or tap a heading to show its demo. The three videos are
+       stacked in the same spot and fade between each other; each advances to
+       the next feature when it ends (see site.js). Keep headings and videos in
+       the same order. -->
+  <section class="wrap features">
+    <div class="feature-list">
+      <button class="feature is-active" type="button" aria-pressed="true">
+        <span class="kicker"><svg class="pillar-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2v0a2 2 0 0 0 2 2h13"/><path d="M9 3v7l2.5-1.5L14 10V3"/></svg>Citation management</span>
+        <span class="feature-title">Track your sources</span>
+        <span class="feature-text">Organize sources. Browse citations. Read and annotate PDFs. Already on Zotero? Link your collections and sync automatically.</span>
+      </button>
+      <button class="feature" type="button" aria-pressed="false">
+        <span class="kicker"><svg class="pillar-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="8" r="2.5"/><circle cx="9" cy="18" r="2.5"/><path d="M8.4 6.6l7.2 1M16.3 9.9l-5.6 6.2M6.6 8.4l1.8 7.2"/></svg>Literature review</span>
+        <span class="feature-title">Connect your ideas</span>
+        <span class="feature-text">Tag quotes, pin figures, and seamlessly link to your notes. Formatting like Notion with the power of citation management.</span>
+      </button>
+      <button class="feature" type="button" aria-pressed="false">
+        <span class="kicker"><svg class="pillar-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Writing</span>
+        <span class="feature-title">Draft your manuscript</span>
+        <span class="feature-text">The best of LaTeX, with unbreakable citation mentions, equation rendering, and cross-referencing. Easy export to multiple formats.</span>
+      </button>
+    </div>
+    <div class="feature-stage">
+      <video class="is-active" src="assets/videos/citations.mp4" poster="assets/posters/citations.jpg" width="810" height="1080" muted playsinline preload="auto" aria-label="Demo: browsing, tagging and importing sources from Zotero"></video>
+      <video src="assets/videos/links.mp4" poster="assets/posters/links.jpg" width="810" height="1080" muted playsinline preload="auto" aria-label="Demo: citing a source inline, linking a quote to its PDF, and formatting notes"></video>
+      <video src="assets/videos/latex.mp4" poster="assets/posters/latex.jpg" width="810" height="1080" muted playsinline preload="auto" aria-label="Demo: adding code, equations and figures to a manuscript"></video>
+    </div>
   </section>
 
   <section class="wrap join" id="join">
     <h2>Request early access</h2>
-    <form id="signup" data-endpoint="" novalidate>
-      <label>Email <input type="email" name="email" required autocomplete="email" placeholder="you@university.edu"></label>
-      <label>What do you do?
-        <select name="field">
+    <form id="signup" data-endpoint="https://script.google.com/macros/s/AKfycbyjkb4Q3MlOH8Vx-7P4pWhBXOgvnDuFnkq94_uKYYvLEEs_9VbUP9L2BzEJai_A_KsArQ/exec" novalidate>
+      <label><span>Email <span class="opt">(required)</span></span> <input type="email" name="email" required autocomplete="email" placeholder="you@university.edu"></label>
+      <label>Name <input type="text" name="name" autocomplete="name" placeholder="Your name"></label>
+      <label>Role
+        <select name="role">
           <option value="">Choose…</option>
-          <option>Geoscience</option><option>Other science</option><option>Humanities</option>
-          <option>Social science</option><option>Journalism</option><option>Student</option><option>Other</option>
+          <option>Professor</option><option>Researcher</option><option>Postdoc</option>
+          <option>PhD student</option><option>Undergraduate</option><option>Journalist</option><option>Other</option>
         </select>
       </label>
+      <label class="other-field" hidden>Your role <input type="text" name="role_other" disabled></label>
+      <label>Field of study
+        <select name="field">
+          <option value="">Choose…</option>
+          <option>Life sciences</option><option>Physical science</option><option>Humanities</option>
+          <option>Social science</option><option>Other</option>
+        </select>
+      </label>
+      <label class="other-field" hidden>Your field <input type="text" name="field_other" disabled></label>
       <fieldset>
         <legend>What do you use now for papers and notes?</legend>
         <div class="chips">
@@ -72,37 +86,31 @@
           <label><input type="checkbox" name="tools" value="EndNote"> EndNote</label>
           <label><input type="checkbox" name="tools" value="Obsidian"> Obsidian</label>
           <label><input type="checkbox" name="tools" value="Notion"> Notion</label>
-          <label><input type="checkbox" name="tools" value="Overleaf/LaTeX"> Overleaf / LaTeX</label>
           <label><input type="checkbox" name="tools" value="Word"> Word</label>
-          <label><input type="checkbox" name="tools" value="Nothing"> Nothing</label>
           <label><input type="checkbox" name="tools" value="Other"> Other</label>
         </div>
       </fieldset>
+      <label class="other-field" hidden>Which other tools? <input type="text" name="tools_other" disabled></label>
       <label>Your computer
         <select name="computer">
           <option value="">Choose…</option>
           <option>Mac (Apple Silicon)</option><option>Mac (Intel)</option><option>Windows</option><option>Linux</option><option>iPad only</option>
         </select>
       </label>
-      <label>Would you pay for something like this?
-        <select name="pay">
-          <option value="">Choose…</option>
-          <option>No, it must be free</option><option>Maybe, for sync or backup across devices</option>
-          <option>Maybe, for extra features</option><option>Yes</option><option>Not sure</option>
-        </select>
-      </label>
-      <label>Anything you wish your current tool did? <span class="opt">(optional)</span>
+      <label>Biggest hopes for workflow improvement?
         <textarea name="wish" rows="3"></textarea>
       </label>
       <button class="btn" type="submit">Request early access</button>
-      <p class="privacy">Used only to invite you to the beta and share updates. Never sold or shared. Unsubscribe anytime.</p>
+      <p class="privacy">Used to invite you to the beta, share updates and shape what we build. Never sold or shared. Unsubscribe anytime.</p>
       <p class="form-msg" role="status"></p>
     </form>
   </section>
 </main>
 
+
 <footer class="wrap">
-  <p>Contex is in beta. Zotero, Notion and Overleaf are trademarks of their owners; Contex is not affiliated with them.</p>
+  <p>© 2026 Sophie Ruehr · Contact: <a href="mailto:contex.app.info@gmail.com">contex.app.info@gmail.com</a></p>
+  <p>contex is not affiliated with Zotero, Notion or Overleaf.</p>
 </footer>
 
 <script src="assets/site.js"></script>
