@@ -96,10 +96,10 @@ input[type=email]:focus, input[type=text]:focus, select:focus, textarea:focus {
 }
 .feature-stage video.is-active { opacity: 1; visibility: visible; }
 
-/* Phones: no overview video, and each heading sits directly above its own
-   demo, one after another (site.js plays each as it scrolls into view). */
+/* Narrow screens (phones and narrow windows): each heading sits directly above
+   its own demo as a card, one after another (site.js plays each as it scrolls
+   into view). */
 @media (max-width: 819px) {
-  .hero-media { display: none; }
   .features { display: flex; flex-direction: column; gap: 0; margin-top: 40px; }
   .feature-list, .feature-stage { display: contents; }
   .feature:nth-child(1) { order: 1; }  .feature-stage video:nth-child(1) { order: 2; }
