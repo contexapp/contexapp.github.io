@@ -96,6 +96,31 @@ input[type=email]:focus, input[type=text]:focus, select:focus, textarea:focus {
 }
 .feature-stage video.is-active { opacity: 1; visibility: visible; }
 
+/* Phones: no overview video, and each heading sits directly above its own
+   demo, one after another (site.js plays each as it scrolls into view). */
+@media (max-width: 819px) {
+  .hero-media { display: none; }
+  .features { display: flex; flex-direction: column; gap: 0; margin-top: 40px; }
+  .feature-list, .feature-stage { display: contents; }
+  .feature:nth-child(1) { order: 1; }  .feature-stage video:nth-child(1) { order: 2; }
+  .feature:nth-child(2) { order: 3; }  .feature-stage video:nth-child(2) { order: 4; }
+  .feature:nth-child(3) { order: 5; }  .feature-stage video:nth-child(3) { order: 6; }
+  /* Each heading + its video forms one card: the heading is the card's top,
+     and the video's wide box-shadow paints the card's sides and bottom. */
+  .feature, .feature:hover, .feature.is-active {
+    width: 100%; max-width: 400px; align-self: center; cursor: default;
+    background: var(--bg-soft); border-radius: 22px 22px 0 0; padding: 22px 22px 16px;
+  }
+  .feature:not(.is-active) .feature-title { color: inherit; }
+  .feature-stage video {
+    position: static; opacity: 1; visibility: visible; transition: none;
+    width: calc(min(100%, 400px) - 32px); max-width: none; height: auto; aspect-ratio: 3 / 4; align-self: center;
+    border-radius: 6px; box-shadow: 0 0 0 16px var(--bg-soft);
+    margin-bottom: 52px;  /* 16px of card below the video, then the gap to the next card */
+  }
+  .feature-stage video:last-child { margin-bottom: 16px; }
+}
+
 .platform { color: var(--ink-2); font-size: 0.95rem; margin-top: 22px; }
 
 /* Form */

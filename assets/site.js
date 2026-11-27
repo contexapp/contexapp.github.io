@@ -31,21 +31,28 @@
     demos.forEach((v) => seen.observe(v));
   }
 
-  // Feature headings: hovering (mouse) or tapping/pressing one shows its demo.
-  // The demos are stacked, so switching is instant. Each starts from the
-  // beginning when shown, plays only while on screen, and moves on to the next
-  // feature when it ends (unless the visitor asked for reduced motion).
+  // Feature demos.
+  // Desktop: hovering (mouse) or tapping/pressing a heading shows its demo. The
+  //   demos are stacked, so switching is instant. Each starts from the
+  //   beginning when shown, plays only while on screen, and moves on to the
+  //   next feature when it ends.
+  // Phones (layout in style.css): each heading has its own demo below it, and
+  //   every demo loops and plays whenever it's on screen.
+  // Visitors who ask for reduced motion get play controls instead of autoplay.
   const stage = document.querySelector('.feature-stage');
   const features = [...document.querySelectorAll('.feature')];
+  const phone = matchMedia('(max-width: 819px)');
   if (stage) {
     const clips = [...stage.querySelectorAll('video')];
+    const hasIO = 'IntersectionObserver' in window;
     let current = 0;
-    let onScreen = !('IntersectionObserver' in window);
-    const playCurrent = () => {
-      if (onScreen && !reduceMotion) clips[current].play().catch(() => (clips[current].controls = true));
-    };
+    let stageOnScreen = !hasIO;
+    const clipOnScreen = new Set(hasIO ? [] : clips);
+    const play = (v) => { if (!reduceMotion) v.play().catch(() => (v.controls = true)); };
+
+    const playCurrent = () => { if (stageOnScreen) play(clips[current]); };
     const showFeature = (i) => {
-      if (i === current) return;
+      if (phone.matches || i === current) return;
       clips[current].pause();
       current = i;
       features.forEach((b, j) => {
@@ -56,20 +63,39 @@
       clips[i].currentTime = 0;
       playCurrent();
     };
+
+    // Switch behaviour when the screen crosses the phone/desktop width.
+    const applyMode = () => {
+      clips.forEach((v) => { v.loop = phone.matches; v.pause(); });
+      if (phone.matches) clips.forEach((v) => { if (clipOnScreen.has(v)) play(v); });
+      else playCurrent();
+    };
+
     if (reduceMotion) clips.forEach((v) => (v.controls = true));
     features.forEach((btn, i) => {
       btn.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') showFeature(i); });
       btn.addEventListener('click', () => showFeature(i));
     });
     clips.forEach((v, i) => v.addEventListener('ended', () => {
-      if (i === current && !reduceMotion) showFeature((i + 1) % clips.length);
+      if (!phone.matches && i === current && !reduceMotion) showFeature((i + 1) % clips.length);
     }));
-    if ('IntersectionObserver' in window) {
+    if (hasIO) {
       new IntersectionObserver(([entry]) => {
-        onScreen = entry.isIntersecting;
-        if (onScreen) playCurrent(); else clips[current].pause();
+        stageOnScreen = entry.isIntersecting;
+        if (phone.matches) return;
+        if (stageOnScreen) playCurrent(); else clips[current].pause();
       }, { threshold: 0.5 }).observe(stage);
+      const each = new IntersectionObserver((entries) => {
+        for (const { target: v, isIntersecting } of entries) {
+          if (isIntersecting) clipOnScreen.add(v); else clipOnScreen.delete(v);
+          if (!phone.matches) continue;
+          if (isIntersecting) play(v); else v.pause();
+        }
+      }, { threshold: 0.5 });
+      clips.forEach((v) => each.observe(v));
     }
+    phone.addEventListener('change', applyMode);
+    applyMode();
   }
 
   // Where sign-ups go: set data-endpoint on the form to the Google Apps Script
