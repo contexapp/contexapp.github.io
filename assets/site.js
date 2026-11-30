@@ -15,6 +15,26 @@
     svg.innerHTML = paths.join('');
   }
 
+  // Autoplay. Some phones block videos from starting on their own (e.g. iPhone
+  // Low Power Mode). When that happens, show the play button, and start the
+  // video at the visitor's next touch or click, which phones do allow.
+  const blocked = new Set();
+  const autoPlay = (v) => {
+    v.play().then(() => blocked.delete(v)).catch(() => { v.controls = true; blocked.add(v); });
+  };
+  const onScreen = (v) => {
+    const r = v.getBoundingClientRect();
+    const seenHeight = Math.min(r.bottom, innerHeight) - Math.max(r.top, 0);
+    return r.height > 0 && seenHeight >= r.height / 2 && getComputedStyle(v).visibility !== 'hidden';
+  };
+  const retryBlocked = () => {
+    blocked.forEach((v) => {
+      if (onScreen(v)) v.play().then(() => { v.controls = false; blocked.delete(v); }).catch(() => {});
+    });
+  };
+  addEventListener('touchend', retryBlocked, { passive: true });
+  addEventListener('click', retryBlocked);
+
   // Demo videos play while at least half on screen and pause when scrolled
   // away. Visitors who ask for reduced motion get play controls instead.
   const demos = document.querySelectorAll('video.demo');
@@ -24,7 +44,7 @@
   } else {
     const seen = new IntersectionObserver((entries) => {
       for (const { target: v, isIntersecting } of entries) {
-        if (isIntersecting) v.play().catch(() => (v.controls = true));
+        if (isIntersecting) autoPlay(v);
         else v.pause();
       }
     }, { threshold: 0.5 });
@@ -48,7 +68,7 @@
     let current = 0;
     let stageOnScreen = !hasIO;
     const clipOnScreen = new Set(hasIO ? [] : clips);
-    const play = (v) => { if (!reduceMotion) v.play().catch(() => (v.controls = true)); };
+    const play = (v) => { if (!reduceMotion) autoPlay(v); };
 
     const playCurrent = () => { if (stageOnScreen) play(clips[current]); };
     const showFeature = (i) => {
